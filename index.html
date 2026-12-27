@@ -1,62 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-print="black">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Victor Magnani</title>
+    <meta name="description" content="Victor Magnani, computer engineering student in Barcelona. I build applied AI.">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/bai-jamjuree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/site.css">
+    <script>
+      try { document.documentElement.dataset.print = localStorage.getItem("print") || "black"; } catch (e) {}
+    </script>
   </head>
-  <body>
-    <div class="page">
-      <header class="site-header container">
-        <a href="index.html" class="brand">Victor Magnani</a>
-        <nav class="site-nav">
-          <a href="index.html" class="active">Home</a>
-          <a href="projects.html">Projects</a>
-          <a href="cv.html">CV</a>
-        </nav>
-      </header>
-
-      <main class="hero container">
-        <div class="hero-content">
-          <h1 class="hero-title">Curious about how systems work under the hood.</h1>
-          <div class="hero-description">
-            <p class="hero-text">
-              Lately I've been building <strong>AI systems in production</strong>: RAG pipelines, async ingestion and multi-tenant backends.
-            </p>
-            <p class="hero-text hero-text--soft">
-              Right now I'm diving into Graph RAG, agentic loops, LangChain and ML fundamentals.
-            </p>
-            <div class="hero-tags">
-              <span class="hero-label">Other buzzwords im into:</span>
-              <ul class="hero-list">
-                <li>AI engineering</li>
-                <li>LLM applications</li>
-                <li>Backend &amp; system design</li>
-                <li>Distributed systems</li>
-                <li>Low-latency</li>
-              </ul>
-            </div>
+  <body class="home">
+    <header class="top">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="cv.html">CV</a>
+      <button type="button" data-invert>Invert</button>
+    </header>
+    <main>
+      <h1 class="name">Victor Magnani</h1>
+      <div class="grid">
+        <div class="intro">
+          <p class="lead">I build applied AI, and I care about how systems scale. My last project was a RAG chatbot, built from scratch without a framework.</p>
+          <div class="contact">
+            <ul>
+              <li><a href="mailto:victor.magnaniramos@gmail.com">victor.magnaniramos@gmail.com</a></li>
+              <li><a href="https://github.com/Ardet696/">GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/victormagnani/">LinkedIn</a></li>
+            </ul>
           </div>
         </div>
-        <div class="bonsai-wrap" aria-hidden="true">
-          <pre id="bonsai" class="bonsai"></pre>
-        </div>
-      </main>
+        <div class="bonsai-wrap" aria-hidden="true"><pre id="bonsai"></pre></div>
+      </div>
+    </main>
 
-      <footer class="site-footer container">
-         2026 Victor Magnani -
-        <a href="https://github.com/Ardet696/" target="_blank">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/victormagnani/" target="_blank">LinkedIn</a>
-      </footer>
-    </div>
-
-    <script src="bonsai_snapshots.js"></script>
-    <script src="bonsai.js"></script>
-    <script data-goatcounter="https://ardet696.goatcounter.com/count"
-            async src="//gc.zgo.at/count.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/bonsai_snapshots.js"></script>
+    <script src="js/bonsai.js"></script>
+    <script data-goatcounter="https://ardet696.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </body>
 </html>
