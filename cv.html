@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-print="black">
+<html lang="en" data-print="white">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
     <link rel="preload" href="fonts/bai-jamjuree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/site.css">
     <script>
-      try { document.documentElement.dataset.print = localStorage.getItem("print") || "black"; } catch (e) {}
+      try { document.documentElement.dataset.print = localStorage.getItem("print") || "white"; } catch (e) {}
     </script>
   </head>
   <body class="cv">
@@ -20,78 +20,62 @@
       <button type="button" data-invert>Invert</button>
     </header>
     <main>
-      <div class="grid cv-head">
+      <div class="cv-head">
         <div>
           <h1 class="title">Victor Magnani</h1>
           <ul>
             <li><a href="mailto:victor.magnaniramos@gmail.com">victor.magnaniramos@gmail.com</a></li>
-            <li><a href="tel:+34681138048">+34 681 13 80 48</a></li>
           </ul>
-          <button type="button" class="cv-print" data-print-page>Print or save as PDF</button>
         </div>
         <img src="assets/CaixaPic.jpg" alt="Victor Magnani" width="112" height="112">
       </div>
-      <section class="grid">
+      <section>
         <h2>About</h2>
         <div class="prose">
-          <p>I love the technical details of how systems work under the hood and applying my creativity to new projects.</p>
+          <p>I have one year of experience building applied AI and architecting backends.</p>
+          <p>I am a product-driven, pragmatic and hardworking teammate who likes to see things through to the end.</p>
           <p>Lately I have been going deeper into agents, RAG, knowledge graphs and knowledge bases, and how LLMs can reason over structured knowledge to build reliable AI systems.</p>
         </div>
       </section>
-      <section class="grid" id="experience">
-        <h2>Experience</h2>
-        <ul class="rows">
-          <li class="has-logo"><i class="logo" aria-hidden="true" style="-webkit-mask-image:url(assets/logos/macaque.svg);mask-image:url(assets/logos/macaque.svg)"></i><h3>AI Backend Engineer, Internship, Macaque Consulting</h3><span class="when">Aug 2026 to Dec 2026, Barcelona (remote)</span><p>Delivered the CMS’s chatbot feature end to end, from database schema and FastAPI contract to the frontend admin panel and an embeddable widget for client websites with streamed answers.</p><p>Built its RAG module as sole developer and without a RAG framework, giving each chatbot its own knowledge base, with asynchronous ingestion in Celery and Redis, Azure OpenAI embeddings and pgvector retrieval.</p><p>Secured the public chat with rate limits, origin checks, reCAPTCHA and spending budgets, and wrote performance regression tests for latency under concurrent queries. Reported demos of the product directly to the CTO.</p></li>
-          <li class="has-logo"><i class="logo wide" aria-hidden="true" style="-webkit-mask-image:url(assets/logos/samsung.svg);mask-image:url(assets/logos/samsung.svg)"></i><h3>Sales, Samsung Galaxy store</h3><span class="when">Sep 2025</span><p>Developed communication, sales and client-facing skills.</p></li>
-          <li class="has-logo"><i class="logo" aria-hidden="true" style="-webkit-mask-image:url(assets/logos/caixabank.svg);mask-image:url(assets/logos/caixabank.svg)"></i><h3>Bank Teller, CaixaBank</h3><span class="when">Summer 2025, Barcelona</span><p>Customer transactions, digital banking and KYC fraud investigation.</p></li>
-        </ul>
-      </section>
-      <section class="grid" id="projects">
-        <h2>Projects</h2>
-        <ul class="rows">
-          <li><h3><a href="projects.html#music-player">musiTui</a></h3><span class="when">Jan 2026 to Dec 2026</span><p>Open-source terminal music player in C++20, 50+ GitHub stars.</p><p>Designed a multi-threaded architecture in which a lock-free single-producer/single-consumer ring buffer feeds the real-time playback thread, so playback never waits on a mutex.</p><p>Managed resource lifetimes with RAII throughout the codebase.</p></li>
-          <li><h3>Ramen Expert</h3><span class="when">Apr 2026 to Jun 2026</span><p>Knowledge-based chatbot with ML user profiling, for the Knowledge Based Systems course.</p><p>Built the dataset from student surveys and derived personality archetypes with feature scaling, PCA and K-Means clustering.</p><p>Classified new users into an archetype with a soft-voting ensemble of KNN, Random Forest and Gradient Boosting.</p></li>
-        </ul>
-      </section>
-      <section class="grid" id="education">
+      <section id="education">
         <h2>Education</h2>
         <ul class="rows">
-          <li class="has-logo"><i class="logo" aria-hidden="true" style="-webkit-mask-image:url(assets/logos/la-salle.svg);mask-image:url(assets/logos/la-salle.svg)"></i><h3>B.Sc. International Computer Engineering, La Salle BCN, Universitat Ramon Llull</h3><span class="when">Sep 2022 to Jun 2027, Barcelona</span><p>ABET-accredited, taught in English.</p><p>Honours in Knowledge Based Systems and in Thought &amp; Creativity 2.</p></li>
-          <li class="has-logo"><i class="logo" aria-hidden="true" style="-webkit-mask-image:url(assets/logos/lut.svg);mask-image:url(assets/logos/lut.svg)"></i><h3>Computational Engineering exchange semester, LUT University</h3><span class="when">Jan 2027 to Jun 2027, Lappeenranta</span><p>Focused on cybersecurity.</p></li>
-          <li class="has-logo"><i class="logo" aria-hidden="true" style="-webkit-mask-image:url(assets/logos/shibaura.svg);mask-image:url(assets/logos/shibaura.svg)"></i><h3>Computer Engineering summer programme, Shibaura Institute of Technology</h3><span class="when">Jun 2024, Tokyo</span></li>
+          <li class="has-logo"><span class="logo" aria-hidden="true"><i style="-webkit-mask-image:url(assets/logos/la-salle.svg);mask-image:url(assets/logos/la-salle.svg)"></i><img src="assets/logos/la-salle-color.svg" alt=""></span><h3>B.Sc. International Computer Engineering, La Salle BCN, Universitat Ramon Llull</h3><span class="when">Sep 2022 to Jun 2027, Barcelona</span><ul class="points"><li>ABET-accredited, taught in English.</li><li>Honours in Knowledge Based Systems and in Thought &amp; Creativity 2.</li></ul></li>
+          <li class="has-logo"><span class="logo" aria-hidden="true"><i style="-webkit-mask-image:url(assets/logos/lut.svg);mask-image:url(assets/logos/lut.svg)"></i><img src="assets/logos/lut-color.svg" alt=""></span><h3>Computational Engineering exchange semester, LUT University</h3><span class="when">Jan 2027 to Jun 2027, Lappeenranta</span><ul class="points"><li>Focused on cybersecurity.</li></ul></li>
+          <li class="has-logo"><span class="logo" aria-hidden="true"><i style="-webkit-mask-image:url(assets/logos/shibaura.svg);mask-image:url(assets/logos/shibaura.svg)"></i><img src="assets/logos/shibaura-color.svg" alt=""></span><h3>Computer Engineering summer programme, Shibaura Institute of Technology</h3><span class="when">Jun 2024, Tokyo</span></li>
         </ul>
       </section>
-      <section class="grid" id="skills">
-        <h2>Skills</h2>
+      <section id="experience">
+        <h2>Experience</h2>
         <ul class="rows">
-          <li><h3>Programming</h3><ul class="tools"><li><i aria-hidden="true" style="-webkit-mask-image:url(assets/logos/tool-python.svg);mask-image:url(assets/logos/tool-python.svg)"></i>Python</li><li><i aria-hidden="true" style="-webkit-mask-image:url(assets/logos/tool-c.svg);mask-image:url(assets/logos/tool-c.svg)"></i>C</li><li><i aria-hidden="true" style="-webkit-mask-image:url(assets/logos/tool-cplusplus.svg);mask-image:url(assets/logos/tool-cplusplus.svg)"></i>C++</li><li>SQL</li></ul></li>
-          <li><h3>AI</h3><ul class="tools"><li><i aria-hidden="true" style="-webkit-mask-image:url(assets/logos/tool-pydantic.svg);mask-image:url(assets/logos/tool-pydantic.svg)"></i>Pydantic AI</li><li><i aria-hidden="true" style="-webkit-mask-image:url(assets/logos/tool-langchain.svg);mask-image:url(assets/logos/tool-langchain.svg)"></i>LangChain</li><li>Azure OpenAI</li><li><i aria-hidden="true" style="-webkit-mask-image:url(assets/logos/tool-scikitlearn.svg);mask-image:url(assets/logos/tool-scikitlearn.svg)"></i>scikit-learn</li><li>spaCy</li><li>sentence-transformers</li></ul></li>
-          <li><h3>Backend</h3><ul class="tools"><li><i aria-hidden="true" style="-webkit-mask-image:url(assets/logos/tool-fastapi.svg);mask-image:url(assets/logos/tool-fastapi.svg)"></i>FastAPI</li><li><i aria-hidden="true" style="-webkit-mask-image:url(assets/logos/tool-postgresql.svg);mask-image:url(assets/logos/tool-postgresql.svg)"></i>PostgreSQL with pgvector</li><li><i aria-hidden="true" style="-webkit-mask-image:url(assets/logos/tool-redis.svg);mask-image:url(assets/logos/tool-redis.svg)"></i>Redis</li><li><i aria-hidden="true" style="-webkit-mask-image:url(assets/logos/tool-celery.svg);mask-image:url(assets/logos/tool-celery.svg)"></i>Celery</li></ul></li>
-          <li><h3>Tools</h3><ul class="tools"><li><i aria-hidden="true" style="-webkit-mask-image:url(assets/logos/tool-linux.svg);mask-image:url(assets/logos/tool-linux.svg)"></i>Linux</li><li><i aria-hidden="true" style="-webkit-mask-image:url(assets/logos/tool-git.svg);mask-image:url(assets/logos/tool-git.svg)"></i>Git</li><li>CI/CD</li></ul></li>
+          <li class="has-logo"><span class="logo" aria-hidden="true"><i style="-webkit-mask-image:url(assets/logos/macaque.svg);mask-image:url(assets/logos/macaque.svg)"></i><img src="assets/logos/macaque-color.svg" alt=""></span><h3>AI Backend Engineer, Internship, Macaque Consulting</h3><span class="when">Aug 2026 to Dec 2026, Barcelona (remote)</span><ul class="points"><li>Delivered the CMS’s chatbot feature end to end, from database schema and FastAPI contract to the frontend admin panel and an embeddable widget for client websites with streamed answers.</li><li>Built its RAG module as sole developer and without a RAG framework, giving each chatbot its own knowledge base, with asynchronous ingestion in Celery and Redis, Azure OpenAI embeddings and pgvector retrieval.</li><li>Secured the public chat with rate limits, origin checks, reCAPTCHA and spending budgets, and wrote performance regression tests for latency under concurrent queries. Reported demos of the product directly to the CTO.</li></ul></li>
+          <li class="has-logo"><span class="logo wide" aria-hidden="true"><i style="-webkit-mask-image:url(assets/logos/samsung.svg);mask-image:url(assets/logos/samsung.svg)"></i><img src="assets/logos/samsung-color.svg" alt=""></span><h3>Sales, Samsung Galaxy store</h3><span class="when">Sep 2025</span><ul class="points"><li>Developed communication, sales and client-facing skills.</li></ul></li>
+          <li class="has-logo"><span class="logo" aria-hidden="true"><i style="-webkit-mask-image:url(assets/logos/caixabank.svg);mask-image:url(assets/logos/caixabank.svg)"></i><img src="assets/logos/caixabank-color.svg" alt=""></span><h3>Bank Teller, CaixaBank</h3><span class="when">Summer 2025, Barcelona</span><ul class="points"><li>Customer transactions, digital banking and KYC fraud investigation.</li></ul></li>
         </ul>
       </section>
-      <section class="grid" id="additional">
+      <section id="projects">
+        <h2>Projects</h2>
+        <ul class="rows">
+          <li><h3><a href="projects.html#music-player">musiTui</a></h3><span class="when">Jan 2026 to Dec 2026</span><ul class="points"><li>Open-source terminal music player in C++20, 50+ GitHub stars.</li><li>Designed a multi-threaded architecture in which a lock-free single-producer/single-consumer ring buffer feeds the real-time playback thread, so playback never waits on a mutex.</li><li>Managed resource lifetimes with RAII throughout the codebase.</li></ul></li>
+          <li><h3>Ramen Expert</h3><span class="when">Apr 2026 to Jun 2026</span><ul class="points"><li>Knowledge-based chatbot with ML user profiling, for the Knowledge Based Systems course.</li><li>Built the dataset from student surveys and derived personality archetypes with feature scaling, PCA and <span style="white-space:nowrap">K-Means</span> clustering.</li><li>Classified new users into an archetype with a soft-voting ensemble of KNN, Random Forest and Gradient Boosting.</li></ul></li>
+        </ul>
+      </section>
+      <section id="additional">
         <h2>Additional</h2>
         <ul class="rows tight">
-          <li><h3>Royal Aeronautical Society, Affiliate Member</h3><span class="when">Since 2025</span></li>
+          <li class="has-logo"><span class="logo" aria-hidden="true"><i style="-webkit-mask-image:url(assets/logos/raes.png);mask-image:url(assets/logos/raes.png)"></i><img src="assets/logos/raes-color.png" alt=""></span><h3>Royal Aeronautical Society, Affiliate Member</h3><span class="when">Since 2025</span></li>
           <li><h3>Open source contributions</h3><span class="when">rscode (16k stars), FTXUI (10k stars)</span></li>
           <li><h3>Cisco Introduction to Networks</h3><span class="when">Certification</span></li>
           <li><h3>Python, Intro to Machine Learning and Pandas, Kaggle</h3><span class="when">Certifications</span></li>
         </ul>
       </section>
-      <section class="grid" id="languages">
+      <section id="languages">
         <h2>Languages</h2>
         <ul class="rows tight">
-          <li><h3>Spanish, Catalan and Italian</h3><span class="when">Native</span></li>
-          <li><h3>English</h3><span class="when">C1, Cambridge</span></li>
-          <li><h3>German</h3><span class="when">A1 to A2, learning</span></li>
+          <li><h3 class="spoken"><span><img class="flag" src="assets/flags/es.svg" alt="">Spanish</span> <span><img class="flag" src="assets/flags/cat.svg" alt="">Catalan</span> <span><img class="flag" src="assets/flags/it.svg" alt="">Italian</span></h3><span class="when">Native</span></li>
+          <li><h3 class="spoken"><span><img class="flag" src="assets/flags/gb.svg" alt="">English</span></h3><span class="when">C1, Cambridge</span></li>
+          <li><h3 class="spoken"><span><img class="flag" src="assets/flags/de.svg" alt="">German</span></h3><span class="when">A1 to A2, learning</span></li>
         </ul>
-      </section>
-      <section class="grid">
-        <h2>Contact</h2>
-        <div class="prose">
-          <p>I am open to full-time summer internships and graduate positions. If you think I would be a good fit for your team, write to me at <a href="mailto:victor.magnaniramos@gmail.com">victor.magnaniramos@gmail.com</a>.</p>
-        </div>
       </section>
     </main>
 

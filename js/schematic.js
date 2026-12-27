@@ -1,6 +1,6 @@
 /* A small WebGL2 renderer for technical line drawings. No dependencies.
 
-   - Faces are filled with the paper colour, so they hide the lines behind them.
+   - Faces hide the lines behind them but let the page grid show through.
    - Lines are instanced quads, so weight is in real pixels at any zoom.
    - Every line belongs to a part. Parts can move, light up or fill in.
    - Orthographic camera: parallel edges stay parallel, as in a real drawing. */
@@ -20,8 +20,8 @@
     "in vec3 aPos;in float aPart;out float vFill;" +
     "void main(){int i=int(aPart);vFill=uFill[i];gl_Position=project(aPos+uOff[i]);}";
   var FACE_FS = "#version 300 es\nprecision highp float;" +
-    "uniform vec3 uPaper;uniform vec3 uInk;in float vFill;out vec4 o;" +
-    "void main(){o=vec4(mix(uPaper,uInk,vFill),1.);}";
+    "uniform vec3 uInk;in float vFill;out vec4 o;" +
+    "void main(){o=vec4(uInk*vFill,vFill);}";
 
   var LINE_VS = "#version 300 es\nprecision highp float;" + CAMERA +
     "uniform vec3 uOff[" + MAX + "];uniform float uFill[" + MAX + "];uniform float uLevel[" + MAX + "];" +
@@ -42,13 +42,13 @@
     "vLevel=uLevel[ia]*(1.-uFill[ia]);vS=mix(aRun.x,aRun.y,aCorner.x);" +
     "vRun=vec2(aRun.z,aRun.w);vDash=aExtra.y>0.?aCorner.x*len/uDpr:-1.;}";
   var LINE_FS = "#version 300 es\nprecision highp float;" +
-    "uniform vec3 uPaper;uniform vec3 uInk;uniform float uTime;uniform float uPulse;" +
+    "uniform vec3 uInk;uniform float uTime;uniform float uPulse;" +
     "in float vLevel;in float vS;in float vDash;flat in vec2 vRun;out vec4 o;" +
     "void main(){float l=vLevel;" +
     "if(vRun.x>0.){float h=mod(uTime*3.4+vRun.y,vRun.x+4.);float b=h-vS;" +
     "l=max(l,uPulse*step(0.,b)*(1.-smoothstep(.4,2.2,b)));}" +
     "if(vDash>=0.&&mod(vDash,8.)>4.&&l<.95)discard;" +
-    "o=vec4(mix(uPaper,uInk,l),1.);}";
+    "o=vec4(uInk*l,l);}";
 
   var DOT_VS = "#version 300 es\nprecision highp float;" + CAMERA +
     "uniform vec3 uOff[" + MAX + "];uniform float uDots[" + MAX + "];uniform float uDpr;" +
@@ -56,8 +56,8 @@
     "void main(){int i=int(aPart);vL=uDots[i];gl_Position=project(aPos+uOff[i]);" +
     "gl_Position.z-=.003;gl_PointSize=vL>.01?4.*uDpr:0.;if(vL<=.01)gl_Position=vec4(3.);}";
   var DOT_FS = "#version 300 es\nprecision highp float;" +
-    "uniform vec3 uPaper;uniform vec3 uInk;in float vL;out vec4 o;" +
-    "void main(){o=vec4(mix(uPaper,uInk,vL),1.);}";
+    "uniform vec3 uInk;in float vL;out vec4 o;" +
+    "void main(){o=vec4(uInk*vL,vL);}";
 
   /* ---------- Geometry ---------- */
   function Model() {
@@ -165,7 +165,7 @@
 
   /* options: model, yaw, pitch, bounds {w, h, x, y} in drawing units, update(state, dt), after(project) */
   function Drawing(canvas, options) {
-    var gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
+    var gl = canvas.getContext("webgl2", { antialias: true, alpha: true });
     if (!gl) return null;
     var model = options.model;
     var self = this;
@@ -212,10 +212,9 @@
       level: new Float32Array(MAX).fill(0.6), dots: new Float32Array(MAX), still: still
     };
 
-    var paper, ink;
+    var ink;
     function readColours() {
       var cs = getComputedStyle(document.documentElement);
-      paper = rgb(cs.getPropertyValue("--paper"));
       ink = rgb(cs.getPropertyValue("--ink"));
     }
     readColours();
@@ -245,14 +244,13 @@
       var k = scale();
       gl.uniform4f(prog.u("uView"), 2 * k / w, 2 * k / h, options.bounds.x, options.bounds.y);
       gl.uniform3fv(prog.u("uOff[0]"), state.off);
-      gl.uniform3fv(prog.u("uPaper"), paper);
       gl.uniform3fv(prog.u("uInk"), ink);
     }
 
     function render() {
       if (!w || !h) return;
       gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.clearColor(paper[0], paper[1], paper[2], 1);
+      gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.DEPTH_TEST);
       gl.depthFunc(gl.LEQUAL);

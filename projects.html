@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-print="black">
+<html lang="en" data-print="white">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
     <link rel="preload" href="fonts/bai-jamjuree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/site.css">
     <script>
-      try { document.documentElement.dataset.print = localStorage.getItem("print") || "black"; } catch (e) {}
+      try { document.documentElement.dataset.print = localStorage.getItem("print") || "white"; } catch (e) {}
     </script>
   </head>
   <body class="projects">
@@ -25,7 +25,7 @@
         <h2 class="title">musiTui</h2>
         <div class="grid">
           <div class="project-text">
-            <p class="lead">An open-source music player for the terminal that stays light on memory and CPU. Runs on Linux and macOS.</p>
+            <p class="lead">An open-source music player for the terminal that stays light on memory and CPU.</p>
             <ul class="facts">
             <li><b>Lock-free audio pipeline</b>A single-producer, single-consumer ring buffer feeds SDL’s callback without a mutex.</li>
             <li><b>Multithreaded C++20</b>Decode, UI and auto-advance each run on their own jthread.</li>
@@ -36,10 +36,7 @@
           <figure class="figure" id="ring-buffer">
             <div class="figure-stage">
               <canvas role="img" aria-label="Animated drawing of a ring buffer with 16 slots. A write pointer fills slots in bursts while a read pointer empties them at a steady pace."></canvas>
-              <span data-label="write">Decoder writes</span>
-              <span data-label="read">Audio reads</span>
             </div>
-            <figcaption>The decoder fills slots in bursts and the audio callback empties them at a steady rate. Neither one waits for a lock.</figcaption>
           </figure>
           <div class="screen">
             <video src="assets/TUIMusicPlayerVideo.mp4" poster="assets/MP3Player.png" width="1280" height="720" autoplay muted loop playsinline controls aria-label="musiTui running in a terminal"></video>
@@ -50,7 +47,7 @@
         <h2 class="title">Caffeine Tracker</h2>
         <div class="grid">
           <div class="project-text">
-            <p class="lead">A terminal app that shows how much caffeine is still in your system, hour by hour, and when to have the next cup.</p>
+            <p class="lead">A terminal app that shows how much caffeine is still in your system.</p>
             <ul class="facts">
             <li><b>Three separate layers</b>Presentation, business and JSON persistence only meet through interfaces.</li>
             <li><b>Dependency inversion</b>Services and repositories are written against interfaces, so the domain logic can be tested alone.</li>

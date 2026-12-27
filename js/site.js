@@ -1,4 +1,4 @@
-/* Shared by every page: the invert and print buttons. */
+/* Shared by every page: the invert button. */
 (function () {
   "use strict";
 
@@ -13,7 +13,4 @@
       window.dispatchEvent(new Event("printchange"));
     });
   }
-
-  var printButton = document.querySelector("[data-print-page]");
-  if (printButton) printButton.addEventListener("click", function () { window.print(); });
 })();

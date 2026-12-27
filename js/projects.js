@@ -70,11 +70,7 @@
         }
         s.level[W] = s.level[R] = 1;
         place(s, W, wPos); place(s, R, rPos);
-      },
-      after: labels(figure, {
-        write: function () { return [[0, 1.35, 0], W]; },
-        read: function () { return [[0, 1.35, 0], R]; }
-      })
+      }
     });
     if (d.state.still) d.step(0);
   })();
