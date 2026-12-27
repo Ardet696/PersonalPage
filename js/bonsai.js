@@ -18,6 +18,14 @@
 
   const grid = Array.from({ length: H }, () => new Array(W).fill(null));
 
+  // Original colour brightness becomes a tint of the page ink, so it follows the invert button.
+  function tint(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    const level = Math.max(n >> 16, (n >> 8) & 255, n & 255) / 255;
+    const percent = Math.round((30 + 70 * level) / 10) * 10;
+    return `color-mix(in srgb, var(--ink) ${percent}%, var(--paper))`;
+  }
+
   function escapeChar(ch) {
     if (ch === "&") return "&amp;";
     if (ch === "<") return "&lt;";
@@ -75,7 +83,7 @@
   function applyUpTo(index) {
     for (let i = applyUpTo.cursor; i < index; i++) {
       const ev = events[i];
-      grid[ev[0]][ev[1]] = { char: ev[2], color: ev[3] };
+      grid[ev[0]][ev[1]] = { char: ev[2], color: tint(ev[3]) };
     }
     applyUpTo.cursor = index;
   }

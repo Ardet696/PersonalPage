@@ -1,114 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-print="black">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="styles.css">
-    <link rel="stylesheet" type="text/css" href="projects.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet">
-    <title>Projects · Victor Magnani</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projects, Victor Magnani</title>
+    <meta name="description" content="A terminal music player and a caffeine tracker, both in C++20.">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/bai-jamjuree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/site.css">
+    <script>
+      try { document.documentElement.dataset.print = localStorage.getItem("print") || "black"; } catch (e) {}
+    </script>
   </head>
-  <body>
-    <div class="page">
-      <header class="site-header container">
-        <a href="index.html" class="brand">Victor Magnani</a>
-        <nav class="site-nav">
-          <a href="index.html">Home</a>
-          <a href="projects.html" class="active">Projects</a>
-          <a href="cv.html">CV</a>
-        </nav>
-      </header>
-
-      <main class="projects-main container">
-        <section class="project-card">
-          <article class="project-inner">
-            <header class="project-head">
-              <h1 class="project-name"> <strong>Music Player</strong></h1>
-              <div class="project-stats">
-                <span class="stat">50 stars</span>
-              </div>
-            </header>
-
-            <figure class="project-media">
-              <video src="assets/TUIMusicPlayerVideo.mp4" poster="assets/MP3Player.png"
-                     autoplay muted loop playsinline
-                     aria-label="TUI Music Player running in the terminal"></video>
-            </figure>
-
-            <ul class="project-bullets">
-              <li><strong>Lock-free audio pipeline</strong> SPSC ring buffer feeds SDL's callback with zero mutex contention.</li>
-              <li><strong>Multithreaded C++20</strong> decode, UI, and auto-advance on independent jthreads.</li>
-              <li><strong>Real-time FFT visualizer</strong> live spectrum, oscilloscope, and circular modes in the terminal.</li>
+  <body class="projects">
+    <header class="top">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="cv.html">CV</a>
+      <button type="button" data-invert>Invert</button>
+    </header>
+    <main>
+      <h1 class="sr-only">Projects</h1>
+      <article class="project" id="music-player">
+        <h2 class="title">musiTui</h2>
+        <div class="grid">
+          <div class="project-text">
+            <p class="lead">An open-source music player for the terminal that stays light on memory and CPU. Runs on Linux and macOS.</p>
+            <ul class="facts">
+            <li><b>Lock-free audio pipeline</b>A single-producer, single-consumer ring buffer feeds SDL’s callback without a mutex.</li>
+            <li><b>Multithreaded C++20</b>Decode, UI and auto-advance each run on their own jthread.</li>
+            <li><b>Real-time FFT visualizer</b>Live spectrum, oscilloscope and circular modes.</li>
             </ul>
-
-            <details class="project-more">
-              <summary>Read more</summary>
-              <div class="project-more-panel">
-                <p>
-                  A minimalist MP3 player for the terminal, designed around great performance and low memory/CPU usage.<br></br>
-                  It runs on Linux and macOS (SDL2), ships pre-built binaries, and is available on the AUR. The player is organised around a music
-                  root where each subdirectory is treated as an album or playlist, with a small command terminal for play, themes, visuals and volume.
-                </p>
-                <p>
-                  <a href="https://github.com/ardet696/MinimalistMP3Player" target="_blank">
-                    View on GitHub
-                  </a>
-                </p>
-              </div>
-            </details>
-          </article>
-        </section>
-
-        <section class="project-card">
-          <article class="project-inner">
-            <header class="project-head">
-              <h1 class="project-name"><strong>Caffeine Tracker</strong></h1>
-            </header>
-
-            <figure class="project-media">
-              <video src="assets/caffeineTui-Mvp.mp4" poster="assets/CaffeineTuiScreenshot.png"
-                     autoplay muted loop playsinline
-                     aria-label="caffeineTui running in the terminal"></video>
-            </figure>
-
-            <ul class="project-bullets">
-              <li><strong>Clean layered architecture</strong> presentation, business, and persistence layers are fully decoupled, each isolated behind its own interfaces.</li>
-              <li><strong>OOP design with dependency inversion</strong> services and repositories are programmed against interfaces, keeping the domain logic testable and independent of storage/UI details.</li>
-              <li><strong>C++20 terminal UI</strong> built with FTXUI, including a live dashboard, charts, and a CLI-style command input.</li>
+            <p class="links"><a href="https://github.com/ardet696/MinimalistMP3Player">Source on GitHub</a> <span>50+ GitHub stars</span></p>
+          </div>
+          <figure class="figure" id="ring-buffer">
+            <div class="figure-stage">
+              <canvas role="img" aria-label="Animated drawing of a ring buffer with 16 slots. A write pointer fills slots in bursts while a read pointer empties them at a steady pace."></canvas>
+              <span data-label="write">Decoder writes</span>
+              <span data-label="read">Audio reads</span>
+            </div>
+            <figcaption>The decoder fills slots in bursts and the audio callback empties them at a steady rate. Neither one waits for a lock.</figcaption>
+          </figure>
+          <div class="screen">
+            <video src="assets/TUIMusicPlayerVideo.mp4" poster="assets/MP3Player.png" width="1280" height="720" autoplay muted loop playsinline controls aria-label="musiTui running in a terminal"></video>
+          </div>
+        </div>
+      </article>
+      <article class="project" id="caffeine-tracker">
+        <h2 class="title">Caffeine Tracker</h2>
+        <div class="grid">
+          <div class="project-text">
+            <p class="lead">A terminal app that shows how much caffeine is still in your system, hour by hour, and when to have the next cup.</p>
+            <ul class="facts">
+            <li><b>Three separate layers</b>Presentation, business and JSON persistence only meet through interfaces.</li>
+            <li><b>Dependency inversion</b>Services and repositories are written against interfaces, so the domain logic can be tested alone.</li>
+            <li><b>C++20 and FTXUI</b>Live dashboard, charts and a command line for logging drinks and weekly routines.</li>
             </ul>
+            <p class="links"><a href="https://github.com/Ardet696/caffeineTui">Source on GitHub</a></p>
+          </div>
+          <figure class="figure" id="layers">
+            <div class="figure-stage">
+              <canvas role="img" aria-label="Drawing of three stacked plates, presentation, business and persistence, with a dashed interface between each pair and a call passing down and back up."></canvas>
+              <span data-label="presentation">Presentation</span>
+              <span data-label="business">Business</span>
+              <span data-label="persistence">Persistence</span>
+            </div>
+            <figcaption>The dashed outlines are the interfaces. Every call crosses one, so any layer can be replaced without touching the others.</figcaption>
+          </figure>
+          <div class="screen">
+            <video src="assets/caffeineTui.mp4" poster="assets/CaffeineTuiScreenshot.png" width="1280" height="720" autoplay muted loop playsinline controls aria-label="The caffeine tracker running in a terminal"></video>
+          </div>
+        </div>
+      </article>
+    </main>
 
-            <details class="project-more">
-              <summary>Read more</summary>
-              <div class="project-more-panel">
-                <p>
-                  A terminal app for tracking daily caffeine intake. The dashboard shows how much caffeine is
-                  still in your system hour by hour, recommends the next best time to have another cup, and suggests
-                  a healthy daily dosage. A small CLI built into the TUI handles logging intake, setting up recurring
-                  routines ("every Monday at 7am, one espresso"), and managing settings.<br></br>
-                  Under the hood it's split into clean layers, presentation, business, and JSON persistence, wired
-                  together through interfaces rather than concrete classes, so each layer can be swapped or tested on its own.
-                </p>
-                <p>
-                  <a href="https://github.com/Ardet696/caffeineTui" target="_blank">
-                    View on GitHub
-                  </a>
-                </p>
-              </div>
-            </details>
-          </article>
-        </section>
-      </main>
+    <footer class="foot">
+      <a href="mailto:victor.magnaniramos@gmail.com">victor.magnaniramos@gmail.com</a>
+      <a href="https://github.com/Ardet696/">GitHub</a>
+      <a href="https://www.linkedin.com/in/victormagnani/">LinkedIn</a>
+    </footer>
 
-      <footer class="site-footer container">
-        © 2026 Victor Magnani ·
-        <a href="https://github.com/Ardet696/" target="_blank">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/victormagnani/" target="_blank">LinkedIn</a>
-      </footer>
-    </div>
-
-    <script data-goatcounter="https://ardet696.goatcounter.com/count"
-            async src="//gc.zgo.at/count.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/schematic.js"></script>
+    <script src="js/projects.js"></script>
+    <script data-goatcounter="https://ardet696.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </body>
 </html>
