@@ -19,6 +19,33 @@
     };
   }
 
+  /* Leader: from the end of a bullet title, down the gutter, into the side of its drawing */
+  document.querySelectorAll("[data-points-to]").forEach(function (item) {
+    var stage = document.querySelector("#" + item.dataset.pointsTo + " .figure-stage");
+    var grid = item.closest(".grid"), ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg"), text = document.createRange();
+    var line = svg.appendChild(document.createElementNS(ns, "path"));
+    var head = svg.appendChild(document.createElementNS(ns, "path"));
+    svg.setAttribute("class", "leader");
+    svg.setAttribute("aria-hidden", "true");
+    line.setAttribute("pathLength", "1");
+    text.selectNodeContents(item.querySelector("b"));
+    grid.appendChild(svg);
+    function place() {
+      var g = grid.getBoundingClientRect(), t = text.getBoundingClientRect(), f = stage.getBoundingClientRect();
+      var style = getComputedStyle(grid);
+      var gutter = Math.min(parseFloat(style.columnGap), parseFloat(style.paddingRight)) / 2;
+      var x0 = t.right - g.left + 10, y0 = t.top - g.top + t.height / 2;
+      var x1 = f.right - g.left + gutter, y1 = f.top - g.top + f.height / 2;
+      /* The ring is 4.6 units in radius, in a view of 11.4 by 8.6 */
+      var x2 = f.left - g.left + f.width / 2 + 5 * Math.min(f.width / 11.4, f.height / 8.6);
+      line.setAttribute("d", "M" + x0 + " " + y0 + "H" + x1 + "V" + y1 + "H" + x2);
+      head.setAttribute("d", "M" + (x2 + 9) + " " + (y1 - 5) + "L" + x2 + " " + y1 + "l9 5");
+    }
+    new ResizeObserver(place).observe(grid);
+    if (document.fonts) document.fonts.ready.then(place);
+  });
+
   /* ---------- Ring buffer: one writer, one reader, no lock ---------- */
   (function () {
     var figure = document.getElementById("ring-buffer");

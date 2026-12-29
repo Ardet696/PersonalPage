@@ -27,20 +27,20 @@
           <div class="project-text">
             <p class="lead">An open-source music player for the terminal that stays light on memory and CPU.</p>
             <ul class="facts">
-            <li><b>Lock-free audio pipeline</b>A single-producer, single-consumer ring buffer feeds SDL’s callback without a mutex.</li>
+            <li data-points-to="ring-buffer"><b>Lock-free audio pipeline</b>A single-producer, single-consumer ring buffer feeds SDL’s callback without a mutex.</li>
             <li><b>Multithreaded C++20</b>Decode, UI and auto-advance each run on their own jthread.</li>
             <li><b>Real-time FFT visualizer</b>Live spectrum, oscilloscope and circular modes.</li>
             </ul>
             <p class="links"><a href="https://github.com/ardet696/MinimalistMP3Player">Source on GitHub</a> <span>50+ GitHub stars</span></p>
+          </div>
+          <div class="screen">
+            <video src="assets/TUIMusicPlayerVideo.mp4" poster="assets/MP3Player.png" width="1280" height="720" autoplay muted loop playsinline controls aria-label="musiTui running in a terminal"></video>
           </div>
           <figure class="figure" id="ring-buffer">
             <div class="figure-stage">
               <canvas role="img" aria-label="Animated drawing of a ring buffer with 16 slots. A write pointer fills slots in bursts while a read pointer empties them at a steady pace."></canvas>
             </div>
           </figure>
-          <div class="screen">
-            <video src="assets/TUIMusicPlayerVideo.mp4" poster="assets/MP3Player.png" width="1280" height="720" autoplay muted loop playsinline controls aria-label="musiTui running in a terminal"></video>
-          </div>
         </div>
       </article>
       <article class="project" id="caffeine-tracker">
@@ -55,6 +55,9 @@
             </ul>
             <p class="links"><a href="https://github.com/Ardet696/caffeineTui">Source on GitHub</a></p>
           </div>
+          <div class="screen">
+            <video src="assets/caffeineTui.mp4" poster="assets/CaffeineTuiScreenshot.png" width="1280" height="720" autoplay muted loop playsinline controls aria-label="The caffeine tracker running in a terminal"></video>
+          </div>
           <figure class="figure" id="layers">
             <div class="figure-stage">
               <canvas role="img" aria-label="Drawing of three stacked plates, presentation, business and persistence, with a dashed interface between each pair and a call passing down and back up."></canvas>
@@ -64,18 +67,11 @@
             </div>
             <figcaption>The dashed outlines are the interfaces. Every call crosses one, so any layer can be replaced without touching the others.</figcaption>
           </figure>
-          <div class="screen">
-            <video src="assets/caffeineTui.mp4" poster="assets/CaffeineTuiScreenshot.png" width="1280" height="720" autoplay muted loop playsinline controls aria-label="The caffeine tracker running in a terminal"></video>
-          </div>
         </div>
       </article>
     </main>
 
-    <footer class="foot">
-      <a href="mailto:victor.magnaniramos@gmail.com">victor.magnaniramos@gmail.com</a>
-      <a href="https://github.com/Ardet696/">GitHub</a>
-      <a href="https://www.linkedin.com/in/victormagnani/">LinkedIn</a>
-    </footer>
+    <footer class="foot">© 2027 Victor Magnani</footer>
 
     <script src="js/site.js"></script>
     <script src="js/schematic.js"></script>

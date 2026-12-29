@@ -97,21 +97,43 @@
   fitFont();
   window.addEventListener("resize", fitFont);
 
-  if (reduceMotion) {
-    applyUpTo(events.length);
+  // Draws the tree as it was after a share of its growth
+  let shown = 0;
+  function show(share) {
+    const index = Math.floor(share * events.length);
+    shown = share;
+    if (index === applyUpTo.cursor) return;
+    if (index < applyUpTo.cursor) {
+      grid.forEach((row) => row.fill(null));
+      applyUpTo.cursor = 0;
+    }
+    applyUpTo(index);
     render();
-    return;
   }
 
-  const start = performance.now();
+  let goal = 1;
+  let speed = 1 / GROW_MS; // share per ms; quicker once the timeline takes over
+  let last = 0;
+  let running = 0;
   function frame(now) {
-    const progress = Math.min(1, (now - start) / GROW_MS);
-    const target = Math.floor(progress * events.length);
-    if (target > applyUpTo.cursor) {
-      applyUpTo(target);
-      render();
-    }
-    if (progress < 1) requestAnimationFrame(frame);
+    const move = speed * Math.min(50, Math.max(0, now - last));
+    last = now;
+    show(goal > shown ? Math.min(goal, shown + move) : Math.max(goal, shown - move));
+    running = shown === goal ? 0 : requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  function run() {
+    if (running) return;
+    last = performance.now();
+    running = requestAnimationFrame(frame);
+  }
+
+  window.growBonsai = function (share) {
+    goal = Math.max(0, Math.min(1, share));
+    speed = 1 / 700;
+    if (reduceMotion) show(goal);
+    else run();
+  };
+
+  if (reduceMotion) show(1);
+  else run();
 })();
